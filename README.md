@@ -1,59 +1,130 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Snap-Link(URL短縮アプリ)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel を用いて開発した **URL短縮アプリ** です。  
+オリジナルURLを短縮し、リダイレクト・コピーが行える、実用性を意識したWebアプリケーションです。
 
-## About Laravel
+CRUD / MVC の理解を深めることを目的にしつつ、  
+「実際に使われること」を想定した機能設計・UI改善にもこだわりました。
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📌 概要
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- 長いURLを短いコードに変換
+- 短縮URLから元のURLへリダイレクト
+- 短縮URLの作成・編集・削除（CRUD）
+- クリック数のカウント
+- 有効期限付きURL
+- URLコピー機能
+- フラッシュメッセージによるUX改善
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 🛠 技術スタック
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 言語
+- PHP 8.x
 
-## Laravel Sponsors
+### フレームワーク
+- Laravel 12.x
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### フロントエンド
+- Blade（Laravel標準テンプレート）
+- Tailwind CSS
 
-### Premium Partners
+### ライブラリ / ツール
+- **simple-qrcode**（QRコード生成）
+- Laravel Breeze（認証機能）
+- Docker / Laravel Sail
+- MySQL
+- Git / GitHub
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### その他
+- MVCアーキテクチャ
+- RESTfulなCRUD設計
+- storage:link を利用した画像公開
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🧩 CRUD / MVC の対応関係
 
-## Code of Conduct
+### MVC構成
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| 役割 | 対応箇所 |
+|----|----|
+| Model | `App\Models\ShortUrl` |
+| View | `resources/views/short-urls/*.blade.php` |
+| Controller | `App\Http\Controllers\ShortUrlController`<br>`RedirectController` |
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### CRUD対応
 
-## License
+| 処理 | メソッド | 内容 |
+|----|----|----|
+| Create | `create`, `store` | 短縮URL作成 |
+| Read | `index`, `show` | 一覧・詳細表示 |
+| Update | `edit`, `update` | 短縮URL編集 |
+| Delete | `destroy` | 短縮URL削除 |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## ✨ こだわって実装した機能
+
+### 1. ユーザー指定 or 自動生成の短縮コード
+- ユーザーが任意の短縮コードを指定可能
+- 未指定時は **可読性を意識したランダムコード** を自動生成
+- 重複チェックを実装
+
+### 2. 有効期限付きURL
+- 期限切れの場合は **410 Gone** を返却
+- 実運用を想定した設計
+
+### 3. UX改善
+- フラッシュメッセージの共通化
+- コピーボタン（Clipboard API）
+- モーダル表示によるQRコード確認
+- Tailwind CSS によるUI調整
+
+---
+
+## 🚀 使い方
+
+1. トップページから短縮URLを作成
+2. 作成された短縮コードをクリック or コピー
+3. `/s/{short_code}` にアクセスすると元URLへリダイレクト
+4. 編集・削除も一覧画面から操作可能
+
+---
+
+## ⚙ セットアップ方法（コピペでOK）
+
+### 1. リポジトリをクローン
+```bash
+git clone https://github.com/yourname/url-shortener.git
+cd url-shortener
+2. 環境変数設定
+bash
+コードをコピーする
+cp .env.example .env
+3. Docker起動（Laravel Sail）
+bash
+コードをコピーする
+./vendor/bin/sail up -d
+4. 依存関係インストール
+bash
+コードをコピーする
+./vendor/bin/sail composer install
+./vendor/bin/sail npm install && ./vendor/bin/sail npm run build
+5. アプリキー生成
+bash
+コードをコピーする
+./vendor/bin/sail php artisan key:generate
+6. マイグレーション
+bash
+コードをコピーする
+./vendor/bin/sail php artisan migrate
+7. ストレージ公開（QRコード用）
+bash
+コードをコピーする
+./vendor/bin/sail php artisan storage:link
